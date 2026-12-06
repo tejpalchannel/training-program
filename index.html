@@ -632,6 +632,31 @@
             .ai-features, .ai-featuresNew { padding-top: 2rem; padding-bottom: 2rem; }
             .highlight-ai { margin: 1rem 0; }
         }
+#registration-section {
+    width: 80%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  #registration-section .form-scroll-wrapper {
+    max-height: 85vh;          /* keeps the form within the screen on phones */
+    overflow-y: auto;          /* lets the user scroll the form */
+    -webkit-overflow-scrolling: touch;  /* smooth scrolling on iPhone */
+    border-radius: 8px;
+  }
+
+  #registration-section iframe {
+    display: block;
+    width: 100%;
+    height: 1100px;            /* tall enough for the full form */
+    border: none;
+  }
+
+  @media (max-width: 600px) {
+    #registration-section {
+      width: 95%;
+    }
+  }
     </style>
 </head>
 <body>
@@ -1016,15 +1041,16 @@
                     The Jan 04 Weekday Session fills fast. Limited to 25 participants for hands-on mentoring and live code reviews.
                     Join engineers building production-ready test automation with AI assistance.
                 </p>
-                <div id="registration-section" style="width: 80%; max-width: 540px; margin: 0 auto;">
-  <iframe
-    title="Registration form"
-    loading="lazy"
-    src="https://621b3f23.sibforms.com/v2/serve/MUIFAKrc41o8I3Zf0MQE8j3U1fUROMUHHvUzyIg3BoYDs1I0m-5bymnhd-wK3dyj_FOd_6N8KU5Fm-UcM08FlAgmX8GYx18cQPRNTRZ_kFEOEUdJFQedE7lZXYMrXsVGS6YtBIVzYyDy-TXemXZbPIZEa7wMk6KVVIFuqQ0jOo4PKLOUmXE1UqZ8CwW9ruOe0899hZSB4pNrEDa3jA=="
-    frameborder="0"
-    scrolling="no"
-    style="display: block; width: 100%; height: 1100px; border: none;">
-  </iframe>
+               <div id="registration-section">
+  <div class="form-scroll-wrapper">
+    <iframe
+      title="Registration form"
+      loading="lazy"
+      src="https://621b3f23.sibforms.com/v2/serve/MUIFAKrc41o8I3Zf0MQE8j3U1fUROMUHHvUzyIg3BoYDs1I0m-5bymnhd-wK3dyj_FOd_6N8KU5Fm-UcM08FlAgmX8GYx18cQPRNTRZ_kFEOEUdJFQedE7lZXYMrXsVGS6YtBIVzYyDy-TXemXZbPIZEa7wMk6KVVIFuqQ0jOo4PKLOUmXE1UqZ8CwW9ruOe0899hZSB4pNrEDa3jA=="
+      frameborder="0"
+      scrolling="yes">
+    </iframe>
+  </div>
 </div>
 
 <script>window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a valid value';</script>
