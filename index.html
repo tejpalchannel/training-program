@@ -1,1090 +1,742 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
-    <title>Playwright + TypeScript with Copilot AI — 30-Day Career Transformation</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        /* Fluid component spacing using responsive rem variables */
-        h1, h2, h3 {
-            margin-bottom: 0.75rem;
-            line-height: 1.2;
-        }
-
-        p, ul {
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        section {
-            padding: 3rem 1rem;
-        }
-
-        :root {
-            --primary-dark: #0d1117;
-            --primary-light: #ffffff;
-            --accent-blue: #0ea5e9;
-            --accent-purple: #7c3aed;
-            --accent-orange: #f97316;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --bg-light: #f8fafc;
-            --bg-subtle: #f1f5f9;
-            --border-color: #e2e8f0;
-            /* Registration form heights: lower a value if there is empty space under the form, raise it if the form scrolls */
-            --form-h-desktop: 1350px;
-            --form-h-tablet: 1500px;
-            --form-h-phone: 1100px;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--primary-light);
-            overflow-x: hidden;
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0d1117 100%);
-            color: white;
-            overflow: hidden;
-            padding: 2rem;
-        }
-
-            .hero::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
-                pointer-events: none;
-            }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            text-align: center;
-        }
-
-        .ai-badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(124, 58, 237, 0.2);
-            border: 1px solid var(--accent-purple);
-            border-radius: 20px;
-            color: #a78bfa;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-            .hero h1 span {
-                background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: #cbd5e1;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.8;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 3rem;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-            color: white;
-            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
-        }
-
-            .btn-primary:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
-            }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-            .btn-secondary:hover {
-                background: rgba(255, 255, 255, 0.15);
-                border-color: rgba(255, 255, 255, 0.5);
-            }
-
-        .hero-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-            max-width: 900px;
-        }
-
-        .feature-item {
-            text-align: left;
-        }
-
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-item h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--accent-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .feature-item p {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        /* Program Section */
-        .program-section {
-            padding: 1rem 1rem;
-            background: var(--primary-light);
-            position: relative;
-        }
-
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 1rem;
-        }
-
-        .section-eyebrow {
-            color: var(--accent-purple);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-
-        .section-header h2 {
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .section-header p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Learning Path */
-        .learning-path {
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-subtle) 100%);
-            padding: 3rem;
-            border-radius: 12px;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .path-items {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            position: relative;
-        }
-
-        .path-item {
-            flex: 1;
-            min-width: 150px;
-            text-align: center;
-            position: relative;
-        }
-
-        .path-item-number {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-            color: white;
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin: 0 auto 0.8rem;
-        }
-
-        .path-item h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.4rem;
-        }
-
-        .path-item p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        /* Phase Cards */
-        .phases-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .phase-card {
-            background: white;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-            .phase-card::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                height: 4px;
-                background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-            }
-
-            .phase-card:hover {
-                border-color: var(--accent-purple);
-                box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
-                transform: translateY(-4px);
-            }
-
-        .phase-tag {
-            display: inline-block;
-            padding: 0.4rem 0.8rem;
-            background: var(--bg-subtle);
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--accent-purple);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 1rem;
-        }
-
-        .phase-card h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        .phase-card p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .phase-highlights {
-            list-style: none;
-            margin-bottom: 1.5rem;
-        }
-
-            .phase-highlights li {
-                padding-left: 1.5rem;
-                margin-bottom: 0.7rem;
-                position: relative;
-                font-size: 0.95rem;
-                color: var(--text-secondary);
-            }
-
-                .phase-highlights li::before {
-                    content: '→';
-                    position: absolute;
-                    left: 0;
-                    color: var(--accent-blue);
-                    font-weight: 700;
-                }
-
-        .phase-price {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--accent-purple);
-            margin-top: 1rem;
-        }
-
-        /* AI Features Section */
-        .ai-featuresNew {
-            background: linear-gradient(135deg, #075985 0%, #0369a1 50%, #0f172a 100%);
-            color: white;
-            padding: 5rem 2rem;
-        }
-
-        .ai-features {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            padding: 5rem 2rem;
-        }
-
-        .ai-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .ai-feature {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            padding: 2rem;
-            border-radius: 8px;
-            backdrop-filter: blur(10px);
-        }
-
-            .ai-feature h4 {
-                font-size: 1.1rem;
-                margin-bottom: 0.8rem;
-                color: var(--accent-blue);
-                font-weight: 600;
-            }
-
-            .ai-feature p {
-                font-size: 0.95rem;
-                line-height: 1.6;
-                color: #cbd5e1;
-            }
-
-        /* Timeline Section */
-        .timeline {
-            max-width: 900px;
-            margin: 3rem auto 0;
-        }
-
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-            .timeline-item:last-child {
-                border-bottom: none;
-            }
-
-        .timeline-date {
-            font-weight: 600;
-            color: var(--accent-purple);
-            font-size: 0.95rem;
-        }
-
-        .timeline-content h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-
-        .timeline-content p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-            border-radius: 16px;
-            margin-top: 4rem;
-        }
-
-            .cta-section h2 {
-                font-size: 2rem;
-                margin-bottom: 1rem;
-                font-weight: 700;
-            }
-
-            .cta-section p {
-                font-size: 1.1rem;
-                margin-bottom: 2rem;
-                max-width: 600px;
-                margin-left: auto;
-                margin-right: auto;
-                line-height: 1.6;
-            }
-
-            .cta-section .btn {
-                background: white;
-                color: var(--accent-purple);
-                font-weight: 700;
-                padding: 1rem 2.5rem;
-            }
-
-                .cta-section .btn:hover {
-                    transform: translateY(-2px);
-                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-                }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero {
-                min-height: auto;
-                padding: 3rem 1rem;
-                padding-top: 5rem;
-            }
-
-            .path-items {
-                flex-direction: column;
-            }
-
-            .phases-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline-item {
-                grid-template-columns: 1fr;
-                gap: 0.5rem;
-            }
-
-            .timeline-date {
-                font-size: 0.85rem;
-            }
-        }
-
-        .highlight-ai {
-            background: linear-gradient(120deg, rgba(14, 165, 233, 0.2), rgba(124, 58, 237, 0.2));
-            padding: 1.5rem;
-            border-left: 4px solid var(--accent-blue);
-            border-radius: 4px;
-            margin: 2rem 0;
-        }
-
-        .copilot-integration {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: var(--bg-subtle);
-            border-radius: 8px;
-            margin-top: 1rem;
-        }
-
-        .copilot-icon {
-            font-size: 1.8rem;
-        }
-
-        .copilot-integration p {
-            font-size: 0.9rem;
-            margin: 0;
-        }
-
-        .brevo-responsive-wrapper {
-            width: 100%;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-            /* Desktop */
-            .brevo-responsive-wrapper iframe {
-                height: var(--form-h-desktop);
-            }
-
-        /* Mobile default */
-        @media screen and (max-width: 768px) {
-            .brevo-responsive-wrapper iframe {
-                height: var(--form-h-tablet) !important;
-            }
-        }
-
-        /* Narrow phones, including many iPhones */
-        @media screen and (max-width: 430px) {
-            .brevo-responsive-wrapper iframe {
-                height: var(--form-h-phone) !important;
-            }
-        }
-        
-        /* ===== Cross-device fixes ===== */
-        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
-        img, iframe { max-width: 100%; }
-        .btn { text-align: center; line-height: 1.3; max-width: 100%; }
-        .btn-success { text-align: center; text-decoration: none; }
-        .btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
-        .hero { min-height: 100vh; min-height: 100dvh; }
-        .hero-content { width: 100%; min-width: 0; }
-        .ai-badge { max-width: 100%; line-height: 1.4; }
-        .hero h1, .hero-subtitle { overflow-wrap: anywhere; }
-        .ai-feature { -webkit-backdrop-filter: blur(10px); }
-        /* text was invisible (white on light grey) inside the dark self-paced section */
-        .copilot-integration, .copilot-integration p { color: var(--text-primary); }
-        .hero-dates { color: var(--accent-orange); font-weight: 600; font-size: 1.05rem; margin-bottom: 1.5rem; line-height: 1.5; }
-        .section-kicker { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; margin-bottom: .5rem; }
-        .section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.5; }
-        .path-item { flex: 1 1 150px; }
-        .path-item h4 { font-size: .9rem; font-weight: 600; margin-bottom: .4rem; line-height: 1.4; }
-        .path-item h5 { font-size: .85rem; font-weight: 500; font-style: italic; color: var(--text-secondary); line-height: 1.5; }
-        .path-item h3, .path-item p, .phase-card h3 { overflow-wrap: anywhere; }
-        .phases-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
-        .ai-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
-        .hero-features { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
-        .phase-price .hero-cta { margin: 1rem 0 0; }
-        small { font-size: 12.5px !important; }
-        .ai-featuresNew .btn-success { margin-top: 1.5rem; }
-        .ai-featuresNew .section-header { text-align: center; }
-        @media (hover: none) {
-            .phase-card:hover, .btn-primary:hover, .cta-section .btn:hover { transform: none; }
-        }
-        @media (max-width: 768px) {
-            .learning-path { padding: 1.5rem 1rem; }
-            .phase-card { padding: 1.5rem 1.25rem; }
-            .ai-features, .ai-featuresNew { padding: 3rem 1rem; }
-            .cta-section { padding: 2.5rem 1rem; margin-top: 2rem; }
-            .cta-section .btn { padding: 1rem 1.25rem; }
-            .hero-cta { margin-bottom: 1.5rem; }
-            .hero-features { margin-top: 2rem; gap: 1.5rem; }
-            .hero-subtitle { font-size: 1.05rem; }
-            .phases-grid { grid-template-columns: minmax(0, 1fr); }
-            .path-item { flex-basis: auto; }
-        }
-        @media (max-width: 400px) {
-            .program-section { padding-left: .75rem; padding-right: .75rem; }
-            .cta-section { padding-left: .75rem; padding-right: .75rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { transition: none !important; }
-        }
-        /* ===== Tighter vertical spacing ===== */
-        .phases-grid { margin-bottom: 1.5rem; gap: 1.5rem; }
-        .learning-path { margin-bottom: 1.5rem; }
-        .program-section { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-        .ai-features, .ai-featuresNew { padding-top: 3rem; padding-bottom: 3rem; }
-        .ai-featuresNew .section-header, .ai-features .section-header { margin-bottom: 1.5rem !important; }
-        .cta-section { margin-top: 1rem; }
-        .highlight-ai { margin: 1.5rem 0; }
-        .program-section h3[style] { margin: 1.5rem 0 1rem !important; }
-        @media (max-width: 768px) {
-            .phases-grid { margin-bottom: 1rem; gap: 1rem; }
-            .program-section { padding-top: 1rem; padding-bottom: 1rem; }
-            .ai-features, .ai-featuresNew { padding-top: 2rem; padding-bottom: 2rem; }
-            .highlight-ai { margin: 1rem 0; }
-        }
-#registration-section {
-    width: 80%;
-    max-width: 540px;
-    margin: 0 auto;
-  }
-
-  #registration-section .form-scroll-wrapper {
-    max-height: 85vh;          /* keeps the form within the screen on phones */
-    overflow-y: auto;          /* lets the user scroll the form */
-    -webkit-overflow-scrolling: touch;  /* smooth scrolling on iPhone */
-    border-radius: 8px;
-  }
-
-  #registration-section iframe {
-    display: block;
-    width: 100%;
-    height: 1100px;            /* tall enough for the full form */
-    border: none;
-  }
-
-  @media (max-width: 600px) {
-    #registration-section {
-      width: 95%;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="30-day live Playwright and TypeScript automation training with GitHub Copilot. Build a production-ready test automation framework with hands-on mentoring and code reviews.">
+  <title>Playwright + TypeScript with GitHub Copilot | 30-Day Live Training</title>
+  <style>
+    :root {
+      --bg:#0b1020; --panel:#121a2d; --panel2:#17223a; --text:#f4f7ff;
+      --muted:#aab6cc; --line:rgba(255,255,255,.12); --accent:#8b7cff;
+      --accent2:#45d6c5; --gold:#ffd27a; --max:1120px;
     }
-  }
-    </style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{border-bottom:1px solid var(--line);background:rgba(11,16,32,.9);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:850;letter-spacing:.2px}
+    .brand span{color:var(--accent2)}
+    .navlinks{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:14px}
+    .navlinks a{text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;background:linear-gradient(110deg,var(--accent),#6556e8);font-weight:800;text-decoration:none;border:0;color:white;cursor:pointer;box-shadow:0 10px 30px rgba(111,91,235,.22)}
+    .btn.secondary{background:transparent;border:1px solid var(--line);box-shadow:none}
+    .hero{padding:60px 0 52px;background:radial-gradient(ellipse at 85% 15%,rgba(139,124,255,.18),transparent 38%),radial-gradient(ellipse at 10% 85%,rgba(69,214,197,.10),transparent 34%)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+    .eyebrow{display:inline-block;padding:7px 12px;border:1px solid rgba(69,214,197,.35);border-radius:999px;color:var(--accent2);font-size:13px;font-weight:800;letter-spacing:.5px}
+    h1{font-size:clamp(38px,5.3vw,64px);line-height:1.07;letter-spacing:-1.8px;margin:20px 0}
+    h1 em{font-style:normal;color:var(--accent2)}
+    .lead{font-size:19px;color:var(--muted);max-width:680px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+    .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:25px}
+    .meta strong{color:var(--text)}
+    .hero-card,.card{background:linear-gradient(145deg,rgba(23,34,58,.96),rgba(18,26,45,.96));border:1px solid var(--line);border-radius:22px;padding:26px}
+    .hero-card h3{margin:0 0 8px;font-size:22px}
+    .hero-card p{color:var(--muted);margin-top:0}
+    .stat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);gap:16px}
+    .stat:last-child{border:0}
+    .stat strong{color:var(--accent2)}
+    .urgency-panel{margin-top:26px;padding:20px 22px;border:1px solid rgba(255,210,122,.38);border-radius:18px;background:linear-gradient(120deg,rgba(255,210,122,.09),rgba(139,124,255,.10));max-width:690px}
+    .urgency-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .urgency-heading strong{color:var(--gold);font-size:13px;letter-spacing:.8px}
+    .urgency-status{font-size:12px;font-weight:800;color:var(--accent2);border:1px solid rgba(69,214,197,.35);border-radius:999px;padding:4px 9px}
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+    .countdown-item{background:rgba(11,16,32,.55);border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 6px}
+    .countdown-item strong{display:block;font-size:27px;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums}
+    .countdown-item span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .seats-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;margin-bottom:9px}
+    .seats-row strong{color:var(--text)}
+    .seat-track{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+    .seat-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s ease}
+    .urgency-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+    section{padding:58px 0}
+    .section-head{max-width:720px;margin-bottom:26px}
+    .kicker{color:var(--accent2);font-weight:850;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
+    h2{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.8px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card h3{margin:0 0 9px}
+    .card p{color:var(--muted);margin:0}
+    .icon{font-size:25px;margin-bottom:12px}
+    .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(139,124,255,.14);color:#c8c0ff;font-size:12px;font-weight:800}
+    .timeline{display:grid;gap:14px}
+    .phase{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .phase-num{font-size:24px;font-weight:900;color:var(--accent2)}
+    .phase h3{margin:0 0 4px}
+    .phase p{margin:0;color:var(--muted);font-size:14px}
+    .price{font-weight:850;white-space:nowrap}
+    .pricing-note{color:var(--muted);font-size:13px;margin-top:16px}
+    .highlight{border-color:rgba(69,214,197,.55);box-shadow:0 0 0 1px rgba(69,214,197,.12)}
+    .price-large{font-size:42px;font-weight:900;letter-spacing:-1px}
+    .price-large small{font-size:15px;color:var(--muted);font-weight:600}
+    .checklist{list-style:none;padding:0;margin:18px 0}
+    .checklist li{padding:7px 0;color:var(--muted)}
+    .checklist li:before{content:"✓";color:var(--accent2);font-weight:900;margin-right:10px}
+    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:16px}
+    .step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(139,124,255,.2);color:#c8c0ff;font-weight:900;margin-bottom:14px}
+    .registration{background:linear-gradient(145deg,rgba(139,124,255,.13),rgba(69,214,197,.07));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .register-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+    .form-shell{background:white;border-radius:16px;padding:18px;min-height:500px;color:#182033}
+    .form-shell iframe{display:block;width:100%;min-height:490px;border:0}
+    .payment-box{border:1px solid rgba(255,210,122,.35);background:rgba(255,210,122,.07);border-radius:16px;padding:20px;margin-top:20px}
+    .payment-box strong{color:var(--gold)}
+    .payment-box p{color:var(--muted);font-size:14px}
+    .scarcity-copy{margin:14px 0 0;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(255,210,122,.06);border-radius:0 10px 10px 0;color:var(--text);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+    .faq details{padding:18px 0;border-bottom:1px solid var(--line)}
+    .faq summary{font-weight:800;cursor:pointer}
+    .faq p{color:var(--muted);margin-bottom:0}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:20px;cursor:pointer;flex:0 0 auto}
+    .phase-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+    .phase-prices div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+    .phase-prices span{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .phase-prices strong{font-size:16px;color:var(--text)}
+    .seat-banner{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 0 14px;padding:10px 16px;border-radius:12px;background:linear-gradient(100deg,#ffd27a,#ffb84d);color:#1a1200;font-weight:900;letter-spacing:.8px;font-size:clamp(18px,2.6vw,24px);box-shadow:0 10px 30px rgba(255,210,122,.22)}
+    .cta-note{margin:14px 0 0;color:var(--gold);font-size:14px;font-weight:700}
+    .cd-label{font-size:13px;color:var(--muted);margin:0 0 10px}
+    .reg-urgency{margin:0 0 20px;padding:12px 15px;border-radius:12px;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.3);color:var(--text);font-size:15px}
+    .reg-urgency strong{color:var(--gold)}
+    .self-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .self-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+    .self-card h3{margin:0 0 8px;font-size:1.15rem}
+    .self-card p{color:var(--muted);margin:0 0 10px;font-size:15px}
+    .self-card ul{padding-left:20px;color:var(--muted);margin:0 0 20px;flex:1}
+    .self-card li{padding:3px 0}
+    .self-card .btn{width:100%}
+    .bundle-row{text-align:center;margin-top:24px}
+    .bundle-row .small{margin:10px 0 0}
+    @media(max-width:1100px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero-card{max-width:620px}
+    }
+    @media(max-width:850px){
+      .register-grid{grid-template-columns:1fr}
+      .grid-3,.steps{grid-template-columns:1fr 1fr}
+      .menu-toggle{display:inline-flex}
+      .navlinks{display:none}
+      .navlinks.open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:100%;left:0;right:0;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;font-size:16px}
+      .navlinks.open a{padding:11px 0;width:100%;border-bottom:1px solid var(--line)}
+      .navlinks.open a:last-child{border-bottom:0}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 28px,var(--max))}
+      .hero{padding:44px 0}
+      section{padding:44px 0}
+      .grid-3,.grid-2,.steps{grid-template-columns:1fr}
+      .phase{grid-template-columns:52px 1fr;gap:12px}
+      .phase .price{grid-column:2}
+      .nav{height:62px}
+      .nav>.btn{padding:10px 13px;font-size:13px}
+      .urgency-panel{padding:16px}
+      .countdown{gap:6px}
+      .countdown-item{padding:9px 3px}
+      .countdown-item strong{font-size:23px}
+      .countdown-item span{font-size:9px;letter-spacing:.5px}
+      .seats-row{font-size:12px}
+      .brand{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .nav>.btn{white-space:nowrap}
+    }
+    @media(max-width:400px){
+      .nav>.btn{display:none}
+      .hero-actions .btn{width:100%}
+      .seat-banner{font-size:17px;padding:9px 13px}
+      .reg-urgency{font-size:14px}
+      .self-grid{grid-template-columns:1fr}
+      .phase-prices{grid-template-columns:1fr}
+      .nav{gap:10px}
+      .menu-toggle{width:40px;height:40px}
+    }
+    .live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+    .live-card{display:flex;flex-direction:column}
+    .live-card .checklist{flex:1}
+    .live-card .btn{width:100%}
+    @media(max-width:1100px){.live-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.live-grid{grid-template-columns:1fr}}
+    .hero-side{display:flex;flex-direction:column;gap:18px}
+    .hero-side .hero-card{padding:26px}
+    .hero-urgency{margin-top:0;max-width:none}
+    /* First-screen fit: hero sizes follow the window height so the whole hero shows without scrolling */
+    .hero{padding:clamp(12px,2.6vh,28px) 0;min-height:calc(100vh - 70px);display:flex;align-items:center}
+    .hero-grid{gap:clamp(24px,4vw,48px)}
+    .hero .eyebrow{font-size:12px;padding:6px 11px}
+    .hero h1{font-size:clamp(30px,5.4vh,54px);line-height:1.05;margin:clamp(8px,1.4vh,14px) 0}
+    .hero .lead{font-size:clamp(14px,1.9vh,17px);line-height:1.5;margin:0}
+    .hero .seat-banner{margin:clamp(8px,1.6vh,14px) 0 0;padding:7px 14px;font-size:clamp(15px,2.4vh,20px)}
+    .hero .hero-actions{margin:clamp(12px,2.2vh,22px) 0 6px}
+    .hero .hero-actions .btn{padding:11px 18px;font-size:15px}
+    .hero .cta-note{margin:0;font-size:13px}
+    .hero .meta{margin-top:clamp(8px,1.6vh,16px);font-size:13px;gap:14px}
+    .hero-side{gap:clamp(10px,1.8vh,16px)}
+    .hero-side .hero-card{padding:clamp(16px,2.6vh,24px)}
+    .hero-card h3{font-size:clamp(17px,2.6vh,21px);margin:8px 0 6px}
+    .hero-card p{font-size:14px;margin:0 0 6px}
+    .hero-card .stat{padding:clamp(5px,1vh,9px) 0}
+    .hero-urgency{padding:clamp(12px,2vh,18px) clamp(14px,2vw,20px)}
+    .hero-urgency .urgency-heading{gap:8px}
+    .hero-urgency .countdown{margin:clamp(8px,1.4vh,12px) 0;gap:8px}
+    .hero-urgency .countdown-item{padding:clamp(5px,1vh,9px) 4px}
+    .hero-urgency .countdown-item strong{font-size:clamp(18px,3.2vh,24px)}
+    .hero-urgency .seats-row{margin-bottom:6px;font-size:13px}
+    .hero-urgency .cd-label{margin:0 0 4px;font-size:12px}
+    .hero-urgency .urgency-note{margin-top:6px;font-size:11px}
+    @media(max-width:1100px){
+      .hero{min-height:0;display:block;padding:44px 0}
+      .hero h1{font-size:clamp(32px,5.3vw,56px)}
+      .hero .lead{font-size:17px}
+      .hero .seat-banner{font-size:20px}
+      .hero-urgency .countdown-item strong{font-size:24px}
+      .hero-card .stat{padding:14px 0}
+      .hero-card p{font-size:16px;margin:0 0 8px}
+      .hero-card h3{font-size:22px}
+    }
+    @media(max-height:720px) and (min-width:1101px){
+      .hero{padding:10px 0}
+      .hero-urgency .urgency-note{display:none}
+      .hero-urgency .countdown{margin:8px 0}
+      .hero-card .stat{padding:4px 0}
+      .hero-card p{margin:0 0 4px}
+      .hero-side{gap:10px}
+    }
+    /* v9: bigger headline in single-column (stacked) layout so the hero fills the width */
+    @media(max-width:1100px){
+      .hero h1{font-size:clamp(40px,7.6vw,88px);line-height:1.04;letter-spacing:-.035em;max-width:16em}
+      .hero .lead{font-size:clamp(17px,1.8vw,22px);max-width:none}
+      .hero{padding:56px 0}
+    }
+    @media(max-width:600px){
+      .hero h1{font-size:clamp(34px,10vw,46px)}
+      .hero{padding:44px 0}
+    }
+    /* v10: remove empty bands above and below the hero content in stacked layout */
+    @media(max-width:1100px){
+      .hero{padding:14px 0 16px}
+      .hero-grid{row-gap:18px}
+      .hero .meta{margin-top:12px}
+      .hero-side{margin-top:0}
+    }
+    @media(max-width:600px){
+      .hero{padding:10px 0 14px}
+      .hero-grid{row-gap:16px}
+    }
+    /* v11: hero fills the window height in stacked layout; content scales up to fill it */
+    @media(max-width:1100px){
+      .hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+      .hero-grid{row-gap:clamp(20px,3.5vh,36px)}
+      .hero h1{font-size:clamp(40px,min(10vh,7.4vw),120px);line-height:1.02;margin:clamp(16px,3vh,34px) 0}
+      .hero .lead{font-size:clamp(18px,2.8vh,26px);line-height:1.55}
+      .hero .eyebrow{font-size:clamp(13px,1.8vh,17px);padding:9px 16px}
+      .hero .seat-banner{font-size:clamp(18px,3vh,28px);padding:12px 20px;margin:clamp(12px,2vh,22px) 0 0}
+      .hero .hero-actions{margin:clamp(18px,3vh,32px) 0 12px;gap:16px}
+      .hero .hero-actions .btn{padding:clamp(14px,2.4vh,22px) clamp(24px,3.4vh,34px);font-size:clamp(17px,2.4vh,22px)}
+      .hero .cta-note{font-size:clamp(14px,1.9vh,18px)}
+      .hero .meta{font-size:clamp(14px,1.9vh,18px);margin-top:clamp(12px,2vh,22px);gap:22px}
+    }
+    @media(max-width:600px){
+      .hero{min-height:0;padding:20px 0 24px}
+      .hero h1{font-size:clamp(34px,10vw,46px)}
+      .hero .lead{font-size:16px}
+      .hero .eyebrow{font-size:12px;padding:7px 12px}
+      .hero .seat-banner{font-size:17px;padding:9px 14px}
+      .hero .hero-actions .btn{padding:14px 20px;font-size:16px}
+      .hero .meta{font-size:13px;gap:12px}
+    }
+    /* v12: badges share one row; wide layout fills the window height */
+    .badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .badge-row .seat-banner{margin:0}
+    @media(min-width:1101px){
+      .hero{min-height:calc(100vh - 70px);padding:0;display:flex;align-items:center}
+      .hero-grid{align-items:stretch;width:min(1320px,calc(100% - 40px))}
+      .hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:center}
+      .hero-side{justify-content:center}
+      .hero h1{font-size:clamp(40px,min(9.6vh,6.4vw),124px);line-height:1.02;margin:clamp(12px,2.2vh,28px) 0}
+      .hero .lead{font-size:clamp(15px,2.1vh,20px);line-height:1.5}
+      .hero .hero-actions{margin:clamp(12px,2.2vh,26px) 0 10px}
+      .hero .hero-actions .btn{padding:clamp(11px,1.9vh,17px) clamp(20px,2.8vh,30px);font-size:clamp(15px,2vh,18px)}
+      .hero .meta{margin-top:clamp(10px,1.8vh,18px)}
+    }
+    /* v12b: right column scales with window height so both columns fill the hero */
+    @media(min-width:1101px){
+      .hero-side{gap:clamp(10px,1.8vh,20px)}
+      .hero-side .hero-card{padding:clamp(16px,3vh,30px)}
+      .hero-card h3{font-size:clamp(18px,3vh,26px);margin:clamp(6px,1.2vh,12px) 0 clamp(4px,.8vh,8px)}
+      .hero-card p{font-size:clamp(14px,2vh,17px);margin:0 0 clamp(6px,1.2vh,12px)}
+      .hero-card .stat{padding:clamp(6px,1.3vh,12px) 0;font-size:clamp(14px,2vh,17px)}
+      .hero-urgency{padding:clamp(14px,2.4vh,24px) clamp(16px,2.2vw,28px)}
+      .hero-urgency .countdown{margin:clamp(12px,2.2vh,22px) 0;gap:clamp(8px,1.2vw,12px)}
+      .hero-urgency .countdown-item{padding:clamp(8px,1.5vh,14px) 4px}
+      .hero-urgency .countdown-item strong{font-size:clamp(20px,3.6vh,30px)}
+      .hero-urgency .seats-row{margin-bottom:clamp(8px,1.4vh,14px);font-size:clamp(13px,1.9vh,16px)}
+      .hero-urgency .cd-label{font-size:clamp(12px,1.8vh,14px);margin:0 0 clamp(6px,1vh,10px)}
+      .hero-urgency .urgency-note{font-size:clamp(11px,1.6vh,13px);margin-top:clamp(8px,1.4vh,14px)}
+    }
+    /* v13: each main section fills the window like the screens; registration form fits inside the window */
+    .phase-prices.single{grid-template-columns:1fr;max-width:200px}
+    @media(min-width:1101px){
+      #outcomes,#curriculum,#self-paced,#registration{min-height:calc(100vh - 70px);display:flex;align-items:center}
+      #outcomes .wrap,#curriculum .wrap,#self-paced .wrap,#registration .wrap{width:min(1120px,calc(100% - 40px))}
+      #outcomes .section-head,#curriculum .section-head,#self-paced .section-head{margin-bottom:22px}
+      .register-grid{align-items:center}
+      .form-shell{height:min(640px,calc(100vh - 150px));min-height:0;padding:14px;overflow:hidden}
+      .form-shell iframe{height:100%;min-height:0}
+    }
+    @media(min-width:1101px){
+      #curriculum .phase{padding:clamp(9px,1.4vh,14px) 20px;gap:14px}
+      #curriculum .phase-num{font-size:clamp(18px,2.6vh,22px)}
+      #curriculum .phase h3{font-size:clamp(15px,2.2vh,18px);margin:0 0 2px}
+      #curriculum .phase p{font-size:13px}
+      #curriculum .timeline{gap:clamp(8px,1.2vh,12px)}
+      #curriculum .pricing-note{margin-top:10px;font-size:12px}
+      #self-paced .self-card{padding:clamp(14px,2.2vh,22px)}
+      #self-paced .self-card ul{margin-bottom:clamp(12px,2vh,18px)}
+      #self-paced .bundle-row{margin-top:clamp(12px,2vh,20px)}
+      #registration{padding:clamp(18px,3vh,36px) 0}
+      #registration h2{font-size:clamp(26px,3.9vh,40px);margin:8px 0 10px}
+      #registration .payment-box{margin-top:12px;padding:clamp(12px,2vh,18px)}
+      #registration .reg-urgency{margin:0 0 12px;padding:10px 14px}
+      #registration .scarcity-copy{display:none}
+      #registration .section-head{margin-bottom:0}
+    }
+    @media(min-width:1101px){
+      #curriculum .section-head,#self-paced .section-head{margin-bottom:14px}
+      #curriculum h2,#self-paced h2{font-size:clamp(24px,3.4vh,36px);margin:6px 0 8px}
+      #curriculum .timeline{gap:clamp(5px,.9vh,9px)}
+      #curriculum .phase{padding:clamp(7px,1.1vh,11px) 18px}
+      #self-paced .self-card h3{margin-bottom:4px}
+      #self-paced .self-card li{padding:1px 0}
+    }
+    /* v14: every main section is exactly one window tall; content scales to fit, any overflow scrolls inside the section */
+    @media(min-width:1101px){
+      #outcomes,#curriculum,#pricing,#self-paced,#registration{min-height:calc(100vh - 70px);overflow:visible;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2.2vh,36px) 0}
+      #outcomes .wrap,#curriculum .wrap,#pricing .wrap,#self-paced .wrap,#registration .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+      #outcomes .section-head,#curriculum .section-head,#pricing .section-head,#self-paced .section-head{margin-bottom:clamp(10px,1.8vh,22px)}
+      #outcomes h2,#curriculum h2,#pricing h2,#self-paced h2,#registration h2{font-size:clamp(22px,3.6vh,38px);margin:clamp(4px,.8vh,10px) 0 clamp(4px,.9vh,10px)}
+      #outcomes .section-head p,#curriculum .section-head p,#pricing .section-head p,#self-paced .section-head p{font-size:clamp(13px,1.8vh,16px);line-height:1.45;margin:0}
+      #outcomes .card{padding:clamp(12px,2vh,22px)}
+      #outcomes .icon{font-size:clamp(18px,2.8vh,24px);margin-bottom:clamp(4px,.8vh,10px)}
+      #outcomes .card h3{font-size:clamp(15px,2.3vh,19px);margin:0 0 clamp(4px,.7vh,8px)}
+      #outcomes .card p{font-size:clamp(12.5px,1.7vh,15px);line-height:1.45}
+      #curriculum .timeline{gap:clamp(5px,.9vh,10px)}
+      #curriculum .phase{padding:clamp(6px,1vh,12px) 18px;gap:14px}
+      #curriculum .phase-num{font-size:clamp(16px,2.4vh,22px)}
+      #curriculum .phase h3{font-size:clamp(14px,2.1vh,17px);margin:0 0 2px}
+      #curriculum .phase p{font-size:clamp(12px,1.6vh,14px);line-height:1.35}
+      #curriculum .price{font-size:clamp(13px,1.9vh,16px)}
+      #curriculum .pricing-note{margin-top:clamp(6px,1vh,12px);font-size:clamp(11px,1.5vh,13px)}
+      #self-paced .self-card{padding:clamp(12px,2vh,22px)}
+      #self-paced .self-card h3{font-size:clamp(15px,2.2vh,18px)}
+      #self-paced .self-card p,#self-paced .self-card li{font-size:clamp(12.5px,1.7vh,15px)}
+      #self-paced .self-card ul{margin-bottom:clamp(10px,1.8vh,18px)}
+      #self-paced .bundle-row{margin-top:clamp(10px,1.8vh,20px)}
+      #pricing .live-card{padding:clamp(14px,2.2vh,24px)}
+      #pricing .price-large{font-size:clamp(26px,4vh,36px)}
+      #pricing .checklist li{padding:clamp(3px,.6vh,6px) 0;font-size:clamp(12.5px,1.7vh,15px)}
+      #registration .payment-box p,#registration .wrap>div>p{font-size:clamp(12.5px,1.7vh,15px)}
+    }
+    /* v15: outcome section large, filling the window like the earlier screen */
+    @media(min-width:1101px){
+      #outcomes .wrap{width:min(1560px,calc(100% - 96px))}
+      #outcomes .kicker{font-size:clamp(14px,1.9vh,18px)}
+      #outcomes h2{font-size:clamp(34px,min(7.4vh,4.3vw),88px);line-height:1.08;max-width:20em;margin:clamp(10px,2vh,24px) 0 clamp(10px,2vh,20px)}
+      #outcomes .section-head{margin-bottom:0;max-width:none}
+      #outcomes .section-head p{font-size:clamp(17px,2.5vh,25px);line-height:1.5;max-width:1000px}
+      #outcomes .grid-3{gap:clamp(16px,2.4vw,34px);margin-top:clamp(22px,4.4vh,56px)}
+      #outcomes .card{padding:clamp(22px,3.6vh,44px);min-height:clamp(250px,46vh,470px);display:flex;flex-direction:column}
+      #outcomes .icon{font-size:clamp(34px,5.2vh,56px);margin-bottom:clamp(14px,2.4vh,28px)}
+      #outcomes .card h3{font-size:clamp(22px,3.5vh,36px);margin:0 0 clamp(10px,1.6vh,18px);line-height:1.2}
+      #outcomes .card p{font-size:clamp(17px,2.4vh,24px);line-height:1.5}
+    }
+    /* v16: curriculum and self-paced enlarged to fill the window */
+    @media(min-width:1101px){
+      #curriculum .wrap,#self-paced .wrap{width:min(1560px,calc(100% - 96px))}
+      #curriculum .kicker,#self-paced .kicker{font-size:clamp(14px,1.9vh,18px)}
+      #curriculum h2,#self-paced h2{font-size:clamp(30px,min(6.6vh,3.8vw),76px);line-height:1.08;margin:clamp(8px,1.6vh,18px) 0 clamp(8px,1.6vh,16px)}
+      #curriculum .section-head p,#self-paced .section-head p{font-size:clamp(16px,2.3vh,23px);line-height:1.45;max-width:1100px}
+      #curriculum .section-head,#self-paced .section-head{margin-bottom:clamp(10px,2vh,26px);max-width:none}
+      #curriculum .timeline{gap:clamp(8px,1.5vh,16px)}
+      #curriculum .phase{padding:clamp(12px,2.2vh,22px) clamp(20px,2.6vw,36px);gap:clamp(16px,2.4vw,32px)}
+      #curriculum .phase-num{font-size:clamp(24px,4vh,40px)}
+      #curriculum .phase h3{font-size:clamp(19px,3vh,28px);margin:0 0 clamp(2px,.4vh,5px)}
+      #curriculum .phase p{font-size:clamp(15px,2.2vh,21px);line-height:1.4}
+      #curriculum .price{font-size:clamp(18px,2.9vh,28px)}
+      #curriculum .pricing-note{margin-top:clamp(10px,1.8vh,20px);font-size:clamp(14px,2vh,19px)}
+      #self-paced .self-grid{gap:clamp(16px,2.4vw,32px)}
+      #self-paced .self-card{padding:clamp(20px,3.4vh,40px)}
+      #self-paced .self-card h3{font-size:clamp(20px,3.2vh,30px);margin:0 0 clamp(6px,1vh,10px)}
+      #self-paced .self-card p{font-size:clamp(16px,2.3vh,22px);margin:0 0 clamp(8px,1.6vh,16px)}
+      #self-paced .self-card ul{font-size:clamp(16px,2.3vh,22px);margin:0 0 clamp(14px,2.6vh,30px);padding-left:24px}
+      #self-paced .self-card li{padding:clamp(2px,.4vh,4px) 0}
+      #self-paced .self-card .btn{padding:clamp(14px,2.4vh,22px) 20px;font-size:clamp(17px,2.5vh,24px)}
+      #self-paced .bundle-row{margin-top:clamp(14px,2.6vh,30px)}
+      #self-paced .bundle-row .btn{padding:clamp(14px,2.4vh,22px) clamp(28px,3vw,44px);font-size:clamp(17px,2.5vh,24px)}
+      #self-paced .bundle-row .small{font-size:clamp(14px,2vh,19px)}
+    }
+    /* v16b: fit tuning */
+    @media(min-width:1101px){
+      #curriculum h2{font-size:clamp(28px,min(5.9vh,3.5vw),70px);margin:clamp(6px,1.2vh,14px) 0 clamp(6px,1.2vh,12px)}
+      #curriculum .section-head{margin-bottom:clamp(8px,1.5vh,20px)}
+      #curriculum .timeline{gap:clamp(6px,1.1vh,12px)}
+      #curriculum .phase{padding:clamp(8px,1.5vh,15px) clamp(18px,2.3vw,32px);gap:clamp(14px,2vw,26px)}
+      #curriculum .phase-num{font-size:clamp(20px,3.2vh,32px)}
+      #curriculum .phase h3{font-size:clamp(17px,2.6vh,25px)}
+      #curriculum .phase p{font-size:clamp(14px,1.95vh,19px)}
+      #curriculum .price{font-size:clamp(17px,2.5vh,24px)}
+      #curriculum .pricing-note{margin-top:clamp(6px,1.2vh,14px);font-size:clamp(13px,1.8vh,17px)}
+      #self-paced .self-card{padding:clamp(22px,3.8vh,46px)}
+      #self-paced .self-card h3{font-size:clamp(22px,3.6vh,34px)}
+      #self-paced .self-card p{font-size:clamp(17px,2.5vh,24px)}
+      #self-paced .self-card ul{font-size:clamp(17px,2.5vh,24px);margin:0 0 clamp(16px,3vh,34px)}
+      #self-paced .self-card .btn{font-size:clamp(18px,2.7vh,26px);padding:clamp(15px,2.6vh,24px) 20px}
+      #self-paced .bundle-row{margin-top:clamp(16px,3vh,34px)}
+      #self-paced .bundle-row .btn{font-size:clamp(18px,2.7vh,26px);padding:clamp(15px,2.6vh,24px) clamp(30px,3.2vw,48px)}
+    }
+  </style>
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="ai-badge">✨ Build An AI-Powered and Production-Ready Framework</div>
-            <h1>Playwright + TypeScript<br><span>with GitHub Copilot</span></h1>
-
-            <p class="hero-subtitle">
-                Master modern test automation through 30 days of live, hands-on training. You will architect a scalable, production-ready framework from scratch using AI-assisted workflows and real-time code reviews and giving you the practical engineering skills needed to lead enterprise QA projects.
-            </p>
-            <p class="hero-dates">Sessions on Weekdays only, Starting Monday 04 January 2027.</p>
-            <div class="hero-cta">
-                <a class="btn btn-primary" href="#registration-section">Register Now — Phase 1</a>
-                
-            </div>
-            <div><a href="https://whatsapp.com/channel/0029Va6lVy2G8l5G6ATYTa2l" target="_blank" rel="noopener">
-  Join my WhatsApp Channel for cohort updates, Playwright tips, and SDET career insights</a></div>
-            <div class="hero-features">
-                <div class="feature-item">
-                    <div class="feature-icon">🚀</div>
-                    <h3> 30 Live Teaching Days</h3>
-                    <p>Structured learning path from fundamentals to production-ready framework</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🤖</div>
-                    <h3>Copilot Integrated</h3>
-                    <p>AI-assisted code writing, debugging, and test design throughout</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⚡</div>
-                    <h3>90 Minutes Each</h3>
-                    <p>Live cohort sessions with hands-on practice and real-time Q&A</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">📚</div>
-                    <h3>Career Ready</h3>
-                    <p>Build a GitHub repo portfolio piece employers actually want to see</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Program Overview -->
-    <section class="program-section">
-        <div class="section-container">
-            <div class="section-header">
-                <div class="section-eyebrow">Program Structure</div>
-                <h2>
-                    The 30-Day Learning Path
-                </h2>
-                <p class="section-kicker">Weekday Sessions Only</p>
-                <p class="section-sub">Foundation → Framework → Integration → Capstone → Frontier</p>
-            </div>
-
-            <div class="learning-path">
-                <div class="path-items">
-                    <div class="path-item">
-                        <div class="path-item-number">1</div>
-                        <h3>Foundation</h3>
-                        <p>From Jan 4 (Mon) To Jan 8 (Fri)</p>
-                        <h4>Playwright Basics</h4>
-                        <h5>"I can automate a browser."</h5>
-                    </div>
-                    <div class="path-item">
-                        <div class="path-item-number">2</div>
-                        <h3>Framework</h3>
-                        <p>From Jan 11 (Mon) To Jan 25 (Mon)</p>
-                        <h4>Build a Playwright Framework with GitHub Copilot</h4>
-                        <h5>"I can build production-style automation framework."</h5>
-                    </div>
-                    <div class="path-item">
-                        <div class="path-item-number">3</div>
-                        <h3>Integration</h3>
-                        <p>From Jan 26 (Tue) To Jan 29 (Fri)</p>
-                        <h4>CI/CD Integration</h4>
-                        <h5>"Framework running automatically in GitHub."</h5>
-                    </div>
-                    <div class="path-item">
-                        <div class="path-item-number">4</div>
-                        <h3>Capstone</h3>
-                        <p>From Feb 1 (Mon) To Feb 5 (Fri)</p>
-                        <h4>Real-World Project</h4>
-                        <h5>"I have One finished, end-to-end project."</h5>
-                    </div>
-                    <div class="path-item">
-                        <div class="path-item-number">5</div>
-                        <h3>Frontier</h3>
-                        <p>From Feb 8 (Mon) To Feb 12 (Fri)</p>
-                        <h4>AI and MCP tooling with Playwright</h4>
-                        <h5>"Use AI and MCP to generate, run, and self-heal tests."</h5>
-                    </div>
-                </div>
-            </div>
-
-            <div class="highlight-ai">
-                <strong>🎯 Throughout all 5 phases:</strong> GitHub Copilot integration helps you write, debug, and optimize tests faster. Learn to prompt effectively, understand AI suggestions, and maintain quality.
-            </div>
-            <!-- Phase Cards -->
-            <h3 style="font-size: 1.8rem; margin: 3rem 0 2rem 0; font-weight: 700;">Detailed Phase Breakdown</h3>
-
-            <div class="phases-grid">
-                <!-- Phase 1 -->
-                <div class="phase-card">
-                    <div class="phase-tag">Phase 1 • Paid</div>
-                    <h3>Foundation</h3>
-                    <p><strong>5 Days</strong> • Self-paced introduction to writing and running real Playwright tests.</p>
-
-                    <ul class="phase-highlights">
-                        <li>Getting Started with Playwright & Environment Setup</li>
-                        <li>Understanding the DOM & basic locators</li>
-                        <li>Automating User Interactions — click, type, keyboard/mouse, forms</li>
-                        <li>Assertions & Waits</li>
-                        <li>AI-Driven Test Design & Recap</li>
-                    </ul>
-
-                    <div class="copilot-integration">
-                        <div class="copilot-icon">🤖</div>
-                        <p><strong>Copilot helps:</strong> Generate test scripts from plain English descriptions</p>
-                    </div>
-
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                        <strong>Outcome:</strong> 3+ working test scripts, your first GitHub repo
-                    </p>
-                    <div class="phase-price">
-                        ₹3,999 / $69
-                        <div class="hero-cta">
-                            <a class="btn btn-primary" href="#registration-section">Register Now — Phase 1</a>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Phase 2 -->
-                <div class="phase-card">
-                    <div class="phase-tag">Phase 2 • Paid</div>
-                    <h3>Build Framework</h3>
-                    <p><strong>11 Days</strong> • Turn individual scripts into production-style automation architecture.</p>
-
-                    <ul class="phase-highlights">
-                        <li>Git & GitHub collaboration</li>
-                        <li>TypeScript for testers</li>
-                        <li>Playwright config & fixtures</li>
-                        <li>Page Object Model</li>
-                        <li>Data-driven testing</li>
-                        <li>API testing with BDD</li>
-                    </ul>
-
-                    <div class="copilot-integration">
-                        <div class="copilot-icon">🤖</div>
-                        <p><strong>Copilot helps:</strong> Generate Page Object classes, test scenarios, fixtures</p>
-                    </div>
-
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                        <strong>Outcome:</strong> Full framework with 5+ UI tests, 3+ API tests
-                    </p>
-                    <div class="phase-price">₹9,999 / $179</div>
-                </div>
-
-                <!-- Phase 3 -->
-                <div class="phase-card">
-                    <div class="phase-tag">Phase 3 • Paid</div>
-                    <h3>Integration</h3>
-                    <p><strong>4 Days</strong> • Make tests run automatically in CI/CD pipelines.</p>
-
-                    <ul class="phase-highlights">
-                        <li>Push Code to GitHub & Collaboration Workflow (Branches, PRs)</li>
-                        <li>GitHub Actions - build a CI/CD pipeline that runs your suite on every push</li>
-                        <li>Run Your Automation in GitHub Actions & Switching Between Environments</li>
-                        <li>Reading Reports & Troubleshooting CI Failures & Integration Review</li>
-                    </ul>
-
-                    <div class="copilot-integration">
-                        <div class="copilot-icon">🤖</div>
-                        <p><strong>Copilot helps:</strong> Write GitHub Actions workflows, Docker configs</p>
-                    </div>
-
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                        <strong>Outcome:</strong> Fully automated test pipeline running on every commit
-                    </p>
-                    <div class="phase-price">₹1,999 / $39</div>
-                </div>
-
-                <!-- Phase 4 -->
-                <div class="phase-card">
-                    <div class="phase-tag">Phase 4 • Paid</div>
-                    <h3>Capstone</h3>
-                    <p><strong>5 Days</strong> • Build a real-world automation suite for a production app.</p>
-
-                    <ul class="phase-highlights">
-                        <li>Capstone Kickoff — pick a real target site, plan your project</li>
-                        <li>Build your production framework — UI + API + POM + CI, fully integrated, with live support</li>
-                        <li>Reporting Polish + Final Review</li>
-                        <li>Demo day — Present Your Project Live, get Feedback, Receive Your Certificate</li>
-                    </ul>
-
-                    <div class="copilot-integration">
-                        <div class="copilot-icon">🤖</div>
-                        <p><strong>Copilot helps:</strong> Rapid prototyping, edge case generation, refactoring</p>
-                    </div>
-
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                        <strong>Outcome:</strong> Production-ready test suite on GitHub for interviews
-                    </p>
-                    <div class="phase-price">₹2,999 / $49</div>
-                </div>
-
-                <!-- Phase 5 -->
-                <div class="phase-card">
-                    <div class="phase-tag">Phase 5 • Bonus</div>
-                    <h3>Frontier</h3>
-                    <p><strong>5 Days</strong> • Advanced topics and career preparation.</p>
-
-                    <ul class="phase-highlights">
-                        <li>Back to AI-Assisted Testing — Now With Your Real Framework</li>
-                        <li>What MCP Actually Is — Live Demo, No Setup Yet</li>
-                        <li>Setting Up MCP, Guided Step-by-Step</li>
-                        <li>Self-Healing Tests & ARIA Snapshots</li>
-                        <li>Applying AI/MCP to Your Capstone + Recap</li>
-                    </ul>
-
-                    <div class="copilot-integration">
-                        <div class="copilot-icon">🤖</div>
-                        <p><strong>Copilot helps:</strong> Generate edge cases, optimize test performance</p>
-                    </div>
-
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                        <strong>Outcome:</strong> Interview-ready portfolio & community connection
-                    </p>
-                    <div class="phase-price">₹3,999 / $69</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="ai-featuresNew">
-        <div class="section-container">
-            <div class="section-header" style="color: white; margin-bottom: 3rem;">
-
-                <h3 style="font-size: 1.8rem; margin: 0rem 0 2rem 0; font-weight: 500;">Get Instant Access — Self-Paced for Your Quick Learning</h3>
-                <div class="phases-grid">
-                    <!-- Phase 1 -->
-                    <div class="phase-card" style="text-align:left">
-                        <h3>Phase 1 - Foundation (Self-Paced)</h3>
-                        <p>Self-paced introduction to writing and running real Playwright tests.</p>
-
-                        <ul class="phase-highlights">
-                            <li>Getting Started with Playwright & Environment Setup</li>
-                            <li>Understanding the DOM & basic locators</li>
-                            <li>Automating User Interactions — click, type, keyboard/mouse, forms</li>
-                            <li>Assertions & Waits</li>
-                            <li>AI-Driven Test Design & Recap</li>
-                        </ul>
-
-                        <div class="copilot-integration">
-                            <div class="copilot-icon">🤖</div>
-                            <p><strong>Copilot helps:</strong> Generate test scripts from plain English descriptions</p>
-                        </div>
-
-                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                            <strong>Outcome:</strong> 3+ working test scripts, your first GitHub repo
-                        </p>
-                        <div class="hero-cta">
-                            <a class="btn btn-success" href="https://topmate.io/automationtechguru/2287968" target="_blank" rel="noopener noreferrer" style="width: 100%; background-color: #22c55e !important; color: #ffffff !important; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; display: block;">⚡ Buy Self-Paced Phase 1 — ₹2,999 *</a>
-                        </div>
-
-                    </div>
-                    <!-- Phase 2 -->
-                    <div class="phase-card" style="text-align:left">
-                        <h3>Build Framework (Self-Paced)</h3>
-                        <p>Turn individual scripts into production-style automation architecture.</p>
-
-                        <ul class="phase-highlights">
-                            <li>Git & GitHub collaboration</li>
-                            <li>TypeScript for testers</li>
-                            <li>Playwright config & fixtures</li>
-                            <li>Page Object Model</li>
-                            <li>Data-driven testing & API testing with BDD</li>
-                        </ul>
-
-                        <div class="copilot-integration">
-                            <div class="copilot-icon">🤖</div>
-                            <p><strong>Copilot helps:</strong> Generate Page Object classes, test scenarios, fixtures</p>
-                        </div>
-
-                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-                            <strong>Outcome:</strong> Full framework with 5+ UI tests, 3+ API tests
-                        </p>
-                        <div class="hero-cta">
-                            <a class="btn btn-success" href="https://topmate.io/automationtechguru/2286906" target="_blank" rel="noopener noreferrer" style="width: 100%; background-color: #22c55e !important; color: #ffffff !important; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; display: block;">⚡ Buy Self-Paced Phase 2 — ₹7,999 *</a>
-                        </div>
-                    </div>
-
-                </div>
-                <!-- Topmate Self-Paced Bundle Option (Phase 1 Box) -->
-                <a class="btn btn-success" href="https://topmate.io/automationtechguru/2294626" target="_blank" rel="noopener noreferrer" style="background-color: #22c55e !important; color: #ffffff !important; font-weight: 700; cursor: pointer;">⚡ Get Instant Access — Self-Paced Bundle (Phases 1 & 2) — ₹8,999 *</a>
-                <small style="color: #ffffff !important; opacity: 0.85; font-size: 11px; display: block; margin-top: 6px; line-height: 1.4; ">
-                    *For International Users, Topmate dynamically auto-adjusts checkout currency based on your location.
-                </small>
-            </div>
-        </div>
-    </section>
-    <!-- AI Features Section -->
-    <section class="ai-features">
-        <div class="section-container">
-            <div class="section-header" style="color: white; margin-bottom: 3rem;">
-                <div class="section-eyebrow" style="color: var(--accent-blue);">AI-Powered Learning</div>
-                <h2 style="color: white;">How GitHub Copilot Transforms Your Learning</h2>
-            </div>
-
-            <div class="ai-grid">
-                <div class="ai-feature">
-                    <h4>⚡ Real-Time Code Assistance</h4>
-                    <p>Copilot suggests completions as you type. Learn by seeing patterns, then refining suggestions into production code.</p>
-                </div>
-                <div class="ai-feature">
-                    <h4>🧠 Natural Language to Code</h4>
-                    <p>Describe what you need: "Create a login test with email validation." Copilot generates the code. You understand why.</p>
-                </div>
-                <div class="ai-feature">
-                    <h4>🐛 Smart Debugging</h4>
-                    <p>Copilot explains test failures, suggests fixes, and helps you understand what went wrong without Stack Overflow hunting.</p>
-                </div>
-                <div class="ai-feature">
-                    <h4>📈 Rapid Prototyping</h4>
-                    <p>Prototype tests 3x faster. Spend less time boilerplating, more time understanding automation design patterns.</p>
-                </div>
-                <div class="ai-feature">
-                    <h4>🔍 Code Review Partner</h4>
-                    <p>Copilot reviews your code in-editor, catches issues, and teaches best practices before submitting to mentors.</p>
-                </div>
-                <div class="ai-feature">
-                    <h4>🎯 Prompt Engineering Skills</h4>
-                    <p>Learn to prompt Copilot effectively — a skill that makes you better at communicating with any AI tool or teammate.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Who This Is For -->
-    <section class="program-section">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Who This Is For</h2>
-            </div>
-
-            <div class="phases-grid">
-                <div class="phase-card">
-                    <h3>Career Switchers</h3>
-                    <p>Want to break into QA/SDET roles but don't have a framework portfolio. This gives you one in 30 days, with a structured story to tell in interviews.</p>
-                </div>
-                <div class="phase-card">
-                    <h3>Manual QA Engineers</h3>
-                    <p>Ready to level up from isolated test scripts to real automation frameworks. Learn architecture, API testing, and CI/CD in a live environment.</p>
-                </div>
-                <div class="phase-card">
-                    <h3>Junior Developers</h3>
-                    <p>Want to add test automation to your skillset. Playwright + TypeScript opens SDET and QA automation doors in tech companies.</p>
-                </div>
-                <div class="phase-card">
-                    <h3>Developers Learning to Test</h3>
-                    <p>Understand why testing matters. Build production-quality test suites that pair with your development work in real teams.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="program-section">
-        <div class="section-container">
-            <div class="cta-section">
-                <h2>Start Your 30-Day Transformation</h2>
-                <!-- Topmate Self-Paced Bundle Option (Phase 1 Box) -->
-                <a class="btn btn-success" href="https://topmate.io/automationtechguru/2294626" target="_blank" rel="noopener noreferrer" style="background-color: #22c55e !important; color: #ffffff !important; font-weight: 700; cursor: pointer;">⚡ Get Instant Access — Self-Paced Bundle (Phases 1 & 2) — ₹8,999 *</a>
-                <small style="color: #ffffff !important; opacity: 0.85; font-size: 11px; display: block; margin-top: 6px; line-height: 1.4; ">
-                    *For International Users, Topmate dynamically auto-adjusts checkout currency based on your location.
-                </small>
-                <p>
-                    The Jan 04 Weekday Session fills fast. Limited to 25 participants for hands-on mentoring and live code reviews.
-                    Join engineers building production-ready test automation with AI assistance.
-                </p>
-               <div id="registration-section">
-  <div class="form-scroll-wrapper">
-    <iframe
-      title="Registration form"
-      loading="lazy"
-      src="https://621b3f23.sibforms.com/v2/serve/MUIFAKrc41o8I3Zf0MQE8j3U1fUROMUHHvUzyIg3BoYDs1I0m-5bymnhd-wK3dyj_FOd_6N8KU5Fm-UcM08FlAgmX8GYx18cQPRNTRZ_kFEOEUdJFQedE7lZXYMrXsVGS6YtBIVzYyDy-TXemXZbPIZEa7wMk6KVVIFuqQ0jOo4PKLOUmXE1UqZ8CwW9ruOe0899hZSB4pNrEDa3jA=="
-      frameborder="0"
-      scrolling="yes">
-    </iframe>
+<header class="topbar">
+  <div class="wrap nav">
+    <div class="brand">Automation <span>Tech Guru</span></div>
+    <nav class="navlinks" id="navlinks">
+      <a href="#outcomes">Outcomes</a><a href="#curriculum">Curriculum</a><a href="#registration">Apply</a><a href="#pricing">Pricing</a><a href="#self-paced">Self-paced</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    <a class="btn" id="navCta" href="#registration">Reserve · 10 left</a>
   </div>
-</div>
+</header>
 
-<script>window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a valid value';</script>
-<script src="https://sibforms.com/forms/end-form/build/main.js" defer></script>
-		<div>
-		<ul class="phase-highlights">*DISCLAIMER (PLEASE READ CAREFULLY):
-<li>These sessions is for educational and professional guidance purposes only.</li>
-<li>We focused on test automation, frameworks, engineering practices, and professional skill development.</li>
-<li>NOTE: All Phases are 100% Paid, You have flexibility to pay Phase wise.</li>
-<li>Registration Confirmation is subject to payment received and Verified</li>
-<li>Recorded Video will be provided after Live Session.</li>
- 
-</div>
-                <div>
-                    <strong>
-                        📌 Single Registration, Flexible Payment
-                        <br>
-                        Register once and stay enrolled throughout the program. Pay for each phase as you progress.
-                    </strong>
-                </div>
-            </div>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-row"><span class="eyebrow">Live cohort · starts 4 January 2027</span><div class="seat-banner">🔥 10 SEATS ONLY</div></div>
+        <h1>Build a <em>Production-Ready</em> Playwright Framework with TypeScript &amp; GitHub Copilot</h1>
+        <p class="lead">Over 30 days of live, hands-on training, you'll build a production-ready test automation framework from scratch, with AI-assisted workflows, practical assignments and real-time code reviews.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <a class="btn secondary" href="#curriculum">View the 5 Phases</a>
         </div>
-    </section>
+        <p class="cta-note">⚠ Registration for this batch closes once all 10 paid seats are confirmed.</p>
+        <div class="meta">
+          <span>📅 <strong>Starts Monday, 4 January 2027</strong></span>
+          <span>🕘 <strong>90 minutes</strong> on weekdays</span>
+          <span>👥 <strong>10 seats maximum</strong></span>
+        </div>
+      </div>
+      <div class="hero-side">
+      <aside class="hero-card">
+        <span class="pill">LIVE COHORT</span>
+        <h3>Learn by building, not just watching.</h3>
+        <p>Work through a structured path with direct guidance and feedback.</p>
+        <div class="stat"><span>Duration</span><strong>30 weekdays</strong></div>
+        <div class="stat"><span>Core stack</span><strong>Playwright + TypeScript</strong></div>
+        <div class="stat"><span>AI workflow</span><strong>GitHub Copilot</strong></div>
+        <div class="stat"><span>Mentoring</span><strong>Live code reviews</strong></div>
+      </aside>
+        <div class="urgency-panel hero-urgency" aria-label="Cohort countdown and seat availability">
+          <div class="urgency-heading">
+            <strong>ONLY 10 SEATS IN THIS COHORT</strong>
+            <span class="urgency-status" id="seatStatus" aria-live="polite">Registration open</span>
+          </div>
+          <p class="cd-label">Cohort starts in · Monday, 4 January 2027</p>
+          <div class="countdown" aria-label="Countdown to cohort start">
+            <div class="countdown-item"><strong id="countDays">--</strong><span>Days</span></div>
+            <div class="countdown-item"><strong id="countHours">--</strong><span>Hours</span></div>
+            <div class="countdown-item"><strong id="countMins">--</strong><span>Mins</span></div>
+            <div class="countdown-item"><strong id="countSecs">--</strong><span>Secs</span></div>
+          </div>
+          <div class="seats-row">
+            <span>Seats booked (confirmed paid)</span>
+            <strong><span id="seatsBooked">0</span> / <span id="seatsTotal">10</span></strong>
+          </div>
+          <div class="seat-track" role="progressbar" aria-label="Confirmed paid seats" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="seatProgress">
+            <div class="seat-fill" id="seatProgressFill"></div>
+          </div>
+          <p class="urgency-note">Only confirmed Phase 1 payments count towards seat booking. The seat count is updated after payment confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <section style="background: #0f172a; color: white; padding: 3rem 2rem; text-align: center;">
-        <div class="section-container">
-            <p style="margin-bottom: 1rem;">
-                <strong>Includes:</strong> Live mentoring · Code reviews · GitHub repo setup · Copilot integration guide · Interview prep · Lifetime access to recordings
-            </p>
-            <p style="font-size: 0.9rem; color: #94a3b8;">
-                Questions? Email: tejpalchannel@gmail.com
-            </p>
-        </div>
-    </section>
+  <section id="outcomes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The outcome</div>
+        <h2>Move from writing test scripts to engineering an automation framework.</h2>
+        <p>Build practical skills you can apply to real projects, with a guided progression from fundamentals to framework engineering and AI-assisted testing.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><div class="icon">🧱</div><h3>Build from scratch</h3><p>Create a structured Playwright + TypeScript framework, rather than relying on disconnected examples.</p></article>
+        <article class="card"><div class="icon">🤖</div><h3>Use AI with judgement</h3><p>Work with GitHub Copilot to accelerate coding, understand generated code and improve test development.</p></article>
+        <article class="card"><div class="icon">🧑‍🏫</div><h3>Get direct feedback</h3><p>Learn in live weekday sessions with practical exercises, mentoring and real-time code reviews.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Who should apply</div>
+        <h2>For people ready to build, not just watch.</h2>
+        <p>The live cohort is most useful when participants can commit time to practise between sessions and take part in code reviews.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card"><h3>Manual QA engineers</h3><p>Ready to move from manual testing or isolated scripts into structured automation engineering.</p></article>
+        <article class="card"><h3>Automation testers</h3><p>Want to strengthen Playwright, TypeScript, framework design, API testing and CI/CD skills.</p></article>
+        <article class="card"><h3>Junior developers</h3><p>Want practical experience building and maintaining automated tests for web applications.</p></article>
+        <article class="card"><h3>Career switchers</h3><p>Have a programming foundation and are prepared to build a practical automation project.</p></article>
+      </div>
+      <p class="pricing-note">Before applying: be prepared for weekday sessions of 90 minutes, hands-on assignments, a development environment on your computer and active participation. This is not a passive video course.</p>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Learning path</div>
+        <h2>Five phases. One practical learning journey.</h2>
+        <p>Each phase builds on the previous one. Follow the complete sequence to develop your automation engineering capability.</p>
+      </div>
+      <div class="timeline">
+        <article class="phase"><div class="phase-num">01</div><div><h3>Playwright &amp; TypeScript Fundamentals</h3><p>Core concepts, setup, locators, browser interactions, assertions and reliable test execution.</p></div><div class="price">₹3,999 / $69</div></article>
+        <article class="phase"><div class="phase-num">02</div><div><h3>Framework Engineering</h3><p>Design a maintainable framework with reusable components, fixtures, hooks, configuration and reporting.</p></div><div class="price">₹9,999 / $179</div></article>
+        <article class="phase"><div class="phase-num">03</div><div><h3>Advanced Automation Practices</h3><p>Strengthen test coverage and reliability with advanced techniques and practical patterns.</p></div><div class="price">₹1,999 / $39</div></article>
+        <article class="phase"><div class="phase-num">04</div><div><h3>API &amp; End-to-End Workflows</h3><p>Extend automation beyond UI flows and work with integrated application scenarios.</p></div><div class="price">₹2,999 / $49</div></article>
+        <article class="phase"><div class="phase-num">05</div><div><h3>AI-Assisted Testing &amp; Project Readiness</h3><p>Apply GitHub Copilot workflows, review AI-generated code and bring the framework together.</p></div><div class="price">₹3,999 / $69</div></article>
+      </div>
+      <p class="pricing-note">Live cohort pricing is shown phase-wise. Phase 1 is the entry payment to begin the cohort; subsequent phases are paid as the programme progresses.</p>
+    </div>
+  </section>
+
+  <section class="registration" id="registration">
+    <div class="wrap register-grid">
+      <div>
+        <div class="kicker">Application</div>
+        <h2>Apply for one of the 10 live mentoring seats.</h2>
+        <p class="muted">Applications are reviewed. Applying does not require payment and does not guarantee admission. Selected applicants receive an admission response and phase-wise payment instructions.</p>
+        <p class="reg-urgency">⏳ Starts in <strong id="regCountdown">--</strong> · <strong id="regLeft">10</strong> of 10 seats left</p>
+      </div>
+      <div class="form-shell">
+        <!-- Existing Brevo registration form embed -->
+        <iframe
+          src="https://621b3f23.sibforms.com/v2/serve/MUIFAKrc41o8I3Zf0MQE8j3U1fUROMUHHvUzyIg3BoYDs1I0m-5bymnhd-wK3dyj_FOd_6N8KU5Fm-UcM08FlAgmX8GYx18cQPRNTRZ_kFEOEUdJFQedE7lZXYMrXsVGS6YtBIVzYyDy-TXemXZbPIZEa7wMk6KVVIFuqQ0jOo4PKLOUmXE1UqZ8CwW9ruOe0899hZSB4pNrEDa3jA=="
+          title="Playwright training registration form"
+          scrolling="auto"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Choose your learning format</div>
+        <h2>Live cohort pricing, or learn at your own pace.</h2>
+        <p>The live cohort includes weekday sessions and direct mentoring. Self-paced options are available separately.</p>
+      </div>
+      <div class="live-grid">
+        <article class="card live-card highlight">
+          <span class="pill">PHASE 1 · PAID</span>
+          <h3 style="margin-top:14px">Playwright &amp; TypeScript Fundamentals</h3>
+          <div class="price-large">₹3,999 / $69 <small>Phase 1</small></div>
+          <p>Core concepts, setup, locators, browser interactions, assertions and reliable test execution.</p>
+          <ul class="checklist"><li>Playwright and environment setup</li><li>DOM and basic locators</li><li>User interactions, forms, keyboard and mouse</li><li>Assertions and waits</li><li>AI-driven test design and recap</li></ul>
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <p class="small">Phase 1: entry payment to secure your live cohort seat.</p>
+        </article>
+        <article class="card live-card">
+          <span class="pill">PHASE 2 · PAID</span>
+          <h3 style="margin-top:14px">Framework Engineering</h3>
+          <div class="price-large">₹9,999 / $179 <small>Phase 2</small></div>
+          <p>Design a maintainable framework with reusable components, fixtures, hooks, configuration and reporting.</p>
+          <ul class="checklist"><li>Git and GitHub collaboration</li><li>TypeScript for testers</li><li>Playwright configuration and fixtures</li><li>Page Object Model</li><li>Data-driven testing</li><li>API testing with BDD</li></ul>
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <p class="small">Pay phase-wise as you progress.</p>
+        </article>
+        <article class="card live-card">
+          <span class="pill">PHASE 3 · PAID</span>
+          <h3 style="margin-top:14px">Advanced Automation Practices</h3>
+          <div class="price-large">₹1,999 / $39 <small>Phase 3</small></div>
+          <p>Strengthen test coverage and reliability with advanced techniques and practical patterns.</p>
+          <ul class="checklist"><li>Branches, pull requests and collaboration</li><li>GitHub Actions workflow</li><li>Environment switching</li><li>Reports and CI failure troubleshooting</li></ul>
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <p class="small">Pay phase-wise as you progress.</p>
+        </article>
+        <article class="card live-card">
+          <span class="pill">PHASE 4 · PAID</span>
+          <h3 style="margin-top:14px">API &amp; End-to-End Workflows</h3>
+          <div class="price-large">₹2,999 / $49 <small>Phase 4</small></div>
+          <p>Extend automation beyond UI flows and work with integrated application scenarios.</p>
+          <ul class="checklist"><li>Select a target application and plan the project</li><li>Integrate UI, API, POM and CI</li><li>Polish reports and review the framework</li><li>Present the project and receive feedback</li></ul>
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <p class="small">Pay phase-wise as you progress.</p>
+        </article>
+        <article class="card live-card">
+          <span class="pill">PHASE 5 · ADVANCED</span>
+          <h3 style="margin-top:14px">AI-Assisted Testing &amp; Project Readiness</h3>
+          <div class="price-large">₹3,999 / $69 <small>Phase 5</small></div>
+          <p>Apply GitHub Copilot workflows, review AI-generated code and bring the framework together.</p>
+          <ul class="checklist"><li>AI-assisted testing with your framework</li><li>MCP concepts and live demonstration</li><li>Self-healing tests and ARIA snapshots</li><li>Apply AI/MCP to the capstone</li></ul>
+          <a class="btn" href="#registration">Reserve My Seat</a>
+          <p class="small">Payment details shared with selected participants.</p>
+        </article>
+      </div>
+      <div class="payment-box" style="margin-top:22px">
+        <strong>After selection: Phase 1 payment</strong>
+        <p>Selected applicants receive the payment link. Your seat is secured once the Phase 1 payment is successfully completed and confirmed. Phases 2 to 5 are paid as the programme progresses.</p>
+        <!-- Replace the href below with the existing LIVE Phase 1 checkout/payment URL. Do not use a self-paced Topmate URL here. -->
+        <a class="btn" id="paymentCta" href="PASTE_EXISTING_LIVE_PHASE_1_PAYMENT_URL" target="_blank" rel="noopener">Pay Phase 1 &amp; Lock My Seat →</a>
+        <p class="small">* Seat availability is based on confirmed payments. You will get the live session link 24 hours before the live cohort starts.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="self-paced">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Learn on your own schedule</div>
+        <h2>Prefer self-paced learning?</h2>
+        <p class="muted">These recorded learning products remain available for direct purchase. No application is needed for the self-paced options.</p>
+      </div>
+      <div class="self-grid">
+        <article class="self-card">
+          <h3>Phase 1 — Foundation (Self-Paced)</h3>
+          <p>Learn Playwright basics and start writing and running real tests.</p>
+          <ul><li>Environment setup and Playwright basics</li><li>DOM, locators and user interactions</li><li>Assertions, waits and test design</li><li>AI-assisted test scripting</li></ul>
+          <a class="btn" href="https://topmate.io/automationtechguru/2287968" target="_blank" rel="noopener">Buy Self-Paced Phase 1 — ₹2,999</a>
+        </article>
+        <article class="self-card">
+          <h3>Phase 2 — Build Framework (Self-Paced)</h3>
+          <p>Move from individual tests to a reusable automation framework.</p>
+          <ul><li>Git and GitHub</li><li>TypeScript and Playwright fixtures</li><li>Page Object Model</li><li>Data-driven and API testing with BDD</li></ul>
+          <a class="btn" href="https://topmate.io/automationtechguru/2286906" target="_blank" rel="noopener">Buy Self-Paced Phase 2 — ₹7,999</a>
+        </article>
+      </div>
+      <div class="bundle-row">
+        <a class="btn" href="https://topmate.io/automationtechguru/2294626" target="_blank" rel="noopener">Get Self-Paced Bundle — Phases 1 &amp; 2 — ₹8,999</a>
+        <p class="small">For international users, Topmate dynamically adjusts checkout currency based on location.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Frequently asked questions</div>
+        <h2>Before you register</h2>
+      </div>
+      <details><summary>When does the live training start?</summary><p>Monday, 4 January 2027. Sessions run on weekdays for 90 minutes each.</p></details>
+      <details><summary>How long is the programme?</summary><p>The programme runs for 30 live training days across five learning phases.</p></details>
+      <details><summary>How many participants can join?</summary><p>The live cohort is limited to 10 paid participants. A seat is counted only after the Phase 1 payment is successfully completed and confirmed. Once all 10 payments are confirmed, registration for this batch closes.</p></details>
+      <details><summary>Do I have to pay for all five phases at once?</summary><p>No. The live programme is priced phase-wise. Phase 1 is the initial payment to secure your cohort seat; subsequent phases are paid as the programme progresses.</p></details>
+      <details><summary>Are session recordings included?</summary><p>Yes. Lifetime access to session recordings is included with the live training.</p></details>
+      <details><summary>Is there a self-paced option?</summary><p>Yes. Self-paced Phase 1, Phase 2 and a Phase 1 + 2 bundle are available through the links in the pricing section.</p></details>
+    </div>
+  </section>
+  <section id="final">
+    <div class="wrap" style="text-align:center">
+      <div class="kicker">January 2027 live cohort · Only 10 seats</div>
+      <h2>Ready to build your automation engineering skills?</h2>
+      <p class="muted" style="max-width:640px;margin:0 auto 24px">Apply for the live mentoring cohort. Your application is reviewed before enrolment.</p>
+      <a class="btn" href="#registration">Apply Now →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Automation Tech Guru · Playwright + TypeScript with GitHub Copilot</div>
+    <div style="margin-top:8px"><a href="https://whatsapp.com/channel/0029Va6lVy2G8l5G6ATYTa2l" target="_blank" rel="noopener">Join the WhatsApp channel</a></div>
+  </div>
+</footer>
+
+<script>
+  // SEATS BOOKED: edit this number manually (0–10) only after a Phase 1 payment is confirmed.
+  const SEATS_BOOKED = 0;
+  const TOTAL_SEATS = 10;
+
+  function updateSeatAvailability() {
+    const booked = Math.min(Math.max(Number(SEATS_BOOKED) || 0, 0), TOTAL_SEATS);
+    const remaining = TOTAL_SEATS - booked;
+    const percentage = (booked / TOTAL_SEATS) * 100;
+
+    document.getElementById('seatsBooked').textContent = booked;
+    document.getElementById('seatsTotal').textContent = TOTAL_SEATS;
+
+    const progress = document.getElementById('seatProgress');
+    progress.setAttribute('aria-valuemax', TOTAL_SEATS);
+    progress.setAttribute('aria-valuenow', booked);
+    document.getElementById('seatProgressFill').style.width = percentage + '%';
+
+    document.getElementById('navCta').textContent = remaining === 0 ? 'Cohort full' : 'Reserve · ' + remaining + ' left';
+    document.getElementById('regLeft').textContent = remaining;
+    const status = document.getElementById('seatStatus');
+    if (remaining === 0) {
+      status.textContent = 'Cohort full';
+    } else if (remaining <= 5) {
+      status.textContent = 'Only ' + remaining + ' seats left';
+    } else {
+      status.textContent = 'Registration open';
+    }
+  }
+
+  function updateCountdown() {
+    // Local midnight at the start of 4 January 2027.
+    const target = new Date(2027, 0, 4, 0, 0, 0).getTime();
+    const distance = target - Date.now();
+
+    if (distance <= 0) {
+      document.getElementById('regCountdown').textContent = 'Starting now';
+      document.getElementById('countDays').textContent = '—';
+      document.getElementById('countHours').textContent = '—';
+      document.getElementById('countMins').textContent = '—';
+      document.getElementById('countSecs').textContent = '—';
+      if (SEATS_BOOKED >= TOTAL_SEATS) {
+        document.getElementById('seatStatus').textContent = 'Cohort full';
+      } else {
+        document.getElementById('seatStatus').textContent = 'STARTING TODAY';
+      }
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById('countDays').textContent = String(days).padStart(2, '0');
+    document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('countMins').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('countSecs').textContent = String(seconds).padStart(2, '0');
+    document.getElementById('regCountdown').textContent = days + 'd ' + hours + 'h ' + minutes + 'm';
+  }
+
+  const menuBtn = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }));
+
+  updateSeatAvailability();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a valid value';
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 </body>
 </html>
