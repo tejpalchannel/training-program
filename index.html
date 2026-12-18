@@ -413,18 +413,18 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="badge-row"><span class="eyebrow">Live cohort · starts 4 January 2027</span><div class="seat-banner">🔥 10 SEATS ONLY</div></div>
+        <div class="badge-row"><span class="eyebrow">Live cohort · starts 4 January 2027</span><div class="seat-banner">🔥 10 SEATS / SLOT ONLY</div></div>
         <h1>Build a <em>Production-Ready</em> Playwright Framework with TypeScript &amp; GitHub Copilot</h1>
         <p class="lead">Over 30 days of live, hands-on training, you'll build a production-ready test automation framework from scratch, with AI-assisted workflows, practical assignments and real-time code reviews.</p>
         <div class="hero-actions">
           <a class="btn" href="#registration">Reserve My Seat</a>
           <a class="btn secondary" href="#curriculum">View the 5 Phases</a>
         </div>
-        <p class="cta-note">⚠ Registration for this batch closes once all 10 paid seats are confirmed.</p>
+        <p class="cta-note">⚠ Registration for each Slot closes once all 10 paid seats are confirmed.</p>
         <div class="meta">
           <span>📅 <strong>Starts Monday, 4 January 2027</strong></span>
           <span>🕘 <strong>90 minutes</strong> on weekdays</span>
-          <span>👥 <strong>10 seats maximum</strong></span>
+          <span>👥 <strong>10 Seats Maximum Per Slot</strong></span>
         </div>
       </div>
       <div class="hero-side">
@@ -516,16 +516,16 @@
     <div class="wrap register-grid">
       <div>
         <div class="kicker">Registration</div>
-        <h2>Claim your seat before the 10 are gone.</h2>
+        <h2>Reserve your seat before the seats are gone.</h2>
         <p class="muted">Complete the registration form. Then use the Phase 1 payment option to secure your place in the live cohort.</p>
-        <p class="reg-urgency">⏳ Starts in <strong id="regCountdown">--</strong> · <strong id="regLeft">10</strong> of 10 seats left</p>
+        <p class="reg-urgency">⏳ Starts in <strong id="regCountdown">--</strong> · <strong id="regLeft">10</strong> of 60 seats left</p>
         <div class="payment-box">
           <strong>Live cohort payment · Pay Phasewise as you go</strong>
           <div class="phase-prices single"><div><span>Phase 1 · pay now</span><strong>₹3,999 / $69</strong></div></div>
           <p>Registration by itself does not reserve a seat. Your seat is secured once the Phase 1 payment is successfully completed and confirmed.</p>
           <!-- Replace the href below with the existing LIVE Phase 1 checkout/payment URL. Do not use a self-paced Topmate URL here. -->
           <a class="btn" id="paymentCta" href="PASTE_EXISTING_LIVE_PHASE_1_PAYMENT_URL" target="_blank" rel="noopener">Pay Phase 1 &amp; Lock My Seat →</a>
-          <p class="small">* Seat availability is based on confirmed payments, you will get live session link 24 hours before live cohort starts</p>
+          <p class="small">* Seat availability is based on confirmed payments, you will get live session link 24 hours before live cohort starts.</p>
         </div>
       </div>
       <div class="form-shell">
@@ -642,7 +642,7 @@
       </div>
       <details><summary>When does the live training start?</summary><p>Monday, 4 January 2027. Sessions run on weekdays for 90 minutes each.</p></details>
       <details><summary>How long is the programme?</summary><p>The programme runs for 30 live training days across five learning phases.</p></details>
-      <details><summary>How many participants can join?</summary><p>The live cohort is limited to 10 paid participants. A seat is counted only after the Phase 1 payment is successfully completed and confirmed. Once all 10 payments are confirmed, registration for this batch closes.</p></details>
+      <details><summary>How many participants can join?</summary><p>The live cohort is limited to 10 paid participants per slot. A seat is counted only after the Phase 1 payment is successfully completed and confirmed. Once all 10 payments are confirmed, registration for that slot closes.</p></details>
       <details><summary>Do I have to pay for all five phases at once?</summary><p>No. The live programme is priced phase-wise. Phase 1 is the initial payment to secure your cohort seat; subsequent phases are paid as the programme progresses.</p></details>
       <details><summary>Are session recordings included?</summary><p>Yes. Lifetime access to session recordings is included with the live training.</p></details>
       <details><summary>Is there a self-paced option?</summary><p>Yes. Self-paced Phase 1, Phase 2 and a Phase 1 + 2 bundle are available through the links in the pricing section.</p></details>
@@ -650,7 +650,7 @@
   </section>
   <section id="final">
     <div class="wrap" style="text-align:center">
-      <div class="kicker">January 2027 live cohort · Only 10 seats</div>
+      <div class="kicker">January 2027 live cohort · Only 10 seats per slot</div>
       <h2>Ready to build your automation engineering skills?</h2>
       <p class="muted" style="max-width:640px;margin:0 auto 24px">Apply for the live mentoring cohort. Your application is reviewed before enrolment.</p>
       <a class="btn" href="#registration">Apply Now →</a>
@@ -669,7 +669,7 @@
 <script>
   // SEATS BOOKED: edit this number manually (0–10) only after a Phase 1 payment is confirmed.
   const SEATS_BOOKED = 1;
-  const TOTAL_SEATS = 10;
+  const TOTAL_SEATS = 60;
 
   function updateSeatAvailability() {
     const booked = Math.min(Math.max(Number(SEATS_BOOKED) || 0, 0), TOTAL_SEATS);
@@ -684,7 +684,7 @@
     progress.setAttribute('aria-valuenow', booked);
     document.getElementById('seatProgressFill').style.width = percentage + '%';
 
-    document.getElementById('navCta').textContent = remaining === 0 ? 'Cohort full' : 'Reserve · ' + remaining + ' left';
+    document.getElementById('navCta').textContent = remaining === 0 ? 'Cohort full' : 'Reserve My Seat · ' + remaining + ' left';
     document.getElementById('regLeft').textContent = remaining;
     const status = document.getElementById('seatStatus');
     if (remaining === 0) {
